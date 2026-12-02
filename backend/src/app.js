@@ -15,6 +15,7 @@ dns.setServers(['8.8.8.8', '1.1.1.1']);
 const app = express();
 const server = createServer(app);
 const io = connectToSocket(server);
+const DB_URL = process.env.ATLASDB_URL;
 
 
 app.set("port", (process.env.PORT || 8000))
@@ -26,7 +27,7 @@ app.use("/api/v1/users", userRoutes);
 
 const start = async () => {
     app.set("mongo_user")
-    const connectionDb = await mongoose.connect("mongodb+srv://yashgautam06001_db_user:xlqqJ0mhFtZOq7OG@cluster0.rphe9oa.mongodb.net/");
+    const connectionDb = await mongoose.connect(DB_URL);
 
     console.log(`MONGO Connected DB HOst: ${connectionDb.connection.host}`)
     server.listen(app.get("port"), () => {
